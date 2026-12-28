@@ -101,7 +101,7 @@ module map_005(
 	split_act ? {split_bank[7:0], ppu.addr[11:10]} :
 	!in_frame & sprite_mode == 1 ? (last_set ? chr_bx[9:0] : chr_ax[9:0]) : 
 	!in_frame & sprite_mode == 0 ? chr_ax[9:0] : 
-	exram_mode == 1 & ppu_pat_ce & !spr_fetch ? {ext_atr[5:0], ppu.addr[11:10]} : //any addr range expand required?
+	exram_mode == 1 & ppu_pat_ce & !spr_fetch ? {chr_hi[1:0], ext_atr[5:0], ppu.addr[11:10]} :
 	sprite_mode ? (spr_fetch ? chr_ax[9:0] : chr_bx[9:0]) : 
 	chr_ax[9:0];
 	
